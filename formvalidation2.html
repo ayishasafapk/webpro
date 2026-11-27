@@ -1,0 +1,106 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Online Exam</title>
+</head>
+
+<body style="background-color:lightcyan;">
+
+<form name="exam" onsubmit="return Submit()" method="get">
+
+<h1 align="center">ONLINE EXAM</h1>
+
+Enter your name:
+<input type="text" name="name" id="name"><br><br>
+
+Register No:
+<input type="text" name="reg" id="reg"><br><br>
+
+Date:
+<input type="date"><br><br>
+
+<h2 align="center">QUESTIONS</h2>
+<h3 align="center">Attend all the questions</h3>
+
+1. What does HTML stand for?<br><br>
+
+<input type="radio" name="q1" value="A">Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="B">High Text Machine Language<br>
+<input type="radio" name="q1" value="C">Simple Markup Language<br><br>
+
+2. How many heading tags are available in HTML?<br><br>
+
+<input type="radio" name="q2" value="A">6<br>
+<input type="radio" name="q2" value="B">4<br>
+<input type="radio" name="q2" value="C">3<br><br>
+
+3. What is the difference between opening and closing tags?<br><br>
+
+<input type="radio" name="q3" value="A">Both have slash<br>
+<input type="radio" name="q3" value="B">Closing tag has a slash<br>
+<input type="radio" name="q3" value="C">There is no difference<br><br>
+
+4. Which tag is used to create a hyperlink?<br><br>
+
+<input type="radio" name="q4" value="A">&lt;a&gt;<br>
+<input type="radio" name="q4" value="B">&lt;p&gt;<br>
+<input type="radio" name="q4" value="C">&lt;h1&gt;<br><br>
+
+5. Which tag is used to insert an image?<br><br>
+
+<input type="radio" name="q5" value="A">&lt;img&gt;<br>
+<input type="radio" name="q5" value="B">&lt;table&gt;<br>
+<input type="radio" name="q5" value="C">&lt;body&gt;<br><br>
+
+<center>
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</center>
+
+</form>
+
+<script>
+
+function Submit()
+{
+
+if(document.exam.name.value=="")
+{
+alert("Name can't be blank");
+return false;
+}
+
+if(document.exam.reg.value=="")
+{
+alert("Enter register number");
+return false;
+}
+
+var m=0;
+
+if(document.querySelector('input[name="q1"]:checked')?.value=="A")
+m=m+1;
+
+if(document.querySelector('input[name="q2"]:checked')?.value=="A")
+m=m+1;
+
+if(document.querySelector('input[name="q3"]:checked')?.value=="B")
+m=m+1;
+
+if(document.querySelector('input[name="q4"]:checked')?.value=="A")
+m=m+1;
+
+if(document.querySelector('input[name="q5"]:checked')?.value=="A")
+m=m+1;
+
+alert("Thank you for attending the exam. Your score is "+m+" out of 5");
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
